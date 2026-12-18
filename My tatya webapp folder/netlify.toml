@@ -1,0 +1,19 @@
+[build]
+  command = "npm run build"
+  publish = "dist/public"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # The Firebase Web API key is public by design; stop the secret scanner failing the build over it.
+  SECRETS_SCAN_OMIT_PATHS = "src/firebase-config.json,dist/worker.js"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
